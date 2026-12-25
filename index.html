@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f8f2">
+  <title>Matter Quest — The Great State Chase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Matter Quest home"><span class="brand-mark">✦</span><span>matter<span class="brand-dot">.</span>quest</span></a>
+      <div class="top-meta"><span class="chapter-tag"><span class="sparkle">✧</span> THE GREAT STATE CHASE</span><button class="sound-button" id="sound-toggle" aria-label="Toggle sound effects" title="Toggle sound">♫ <span>Sound on</span></button></div>
+    </header>
+
+    <section class="hero-row">
+      <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> A tiny adventure in big science</div><h1>Ready, set, <span>discover!</span></h1><p>Help Milo munch apples, meet matter, and master all three states.</p></div>
+      <div class="mission-card"><div class="mission-icon">🧭</div><div><strong>Explorer mission</strong><span>Meet all 18 matter buddies</span></div><div class="mission-count" id="mission-count">0<span>/18</span></div></div>
+    </section>
+
+    <section class="game-card" aria-label="Matter Quest game">
+      <div class="game-topline">
+        <div class="zone-label"><span class="zone-icon" id="zone-icon">🪨</span><div><strong id="zone-name">Solid Summit</strong><small id="zone-subtitle">The sturdy stuff</small></div></div>
+        <div class="progress-wrap"><div class="progress-caption"><span>Adventure progress</span><strong id="progress-label">0 / 18</strong></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
+        <div class="apple-counter"><span class="apple-emoji">🍎</span><div><strong id="apple-count">0</strong><small>apples munched</small></div></div>
+      </div>
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="game" aria-label="Milo's side-scrolling matter adventure. Use arrow keys or A and D to move and space to jump."></canvas>
+        <div class="scene-hint" id="scene-hint"><span class="hint-key">←</span><span class="hint-key">→</span> move <span class="hint-separator">·</span><span class="hint-key space-key">SPACE</span> jump <span class="hint-separator">·</span> collect apples & meet matter!</div>
+        <div class="quiz-overlay hidden" id="quiz-overlay" role="dialog" aria-modal="true" aria-labelledby="quiz-question">
+          <div class="quiz-card">
+            <div class="quiz-top"><div class="quiz-buddy" id="quiz-buddy">🧊</div><div><span class="quiz-kicker">MATTER BUDDY <span id="quiz-number">01</span></span><h2 id="quiz-question">What state is this in?</h2></div><button class="close-quiz" id="close-quiz" aria-label="Close question">×</button></div>
+            <div class="quiz-example"><span>Who am I?</span><strong id="quiz-example">Ice cube</strong><span class="quiz-example-note" id="quiz-note">I keep my own shape!</span></div>
+            <p class="quiz-instruction">Choose the state of matter:</p>
+            <div class="answer-grid"><button class="answer-button solid-answer" data-answer="solid"><span class="answer-symbol">⬟</span><span>Solid</span><small>keeps its shape</small></button><button class="answer-button liquid-answer" data-answer="liquid"><span class="answer-symbol">◉</span><span>Liquid</span><small>flows & takes a shape</small></button><button class="answer-button gas-answer" data-answer="gas"><span class="answer-symbol">〰</span><span>Gas</span><small>spreads through space</small></button></div>
+            <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="complete-overlay hidden" id="complete-overlay" role="dialog" aria-modal="true">
+          <div class="complete-card"><div class="complete-confetti">🎉</div><span class="quiz-kicker">MISSION COMPLETE</span><h2>You’re a Matter Master!</h2><p>You met all 18 matter buddies and explored solids, liquids, and gases. What a brilliant discovery!</p><div class="final-stats"><span>🍎 <strong id="final-apples">0</strong> apples munched</span><span>✨ <strong>18</strong> buddies learned</span></div><button class="play-again" id="play-again">Play again <span>↻</span></button></div>
+        </div>
+      </div>
+      <div class="game-controls">
+        <div class="controls-note"><div class="avatar-mini">🧢</div><span><strong>Meet Milo!</strong> He's on a mission to learn about matter.</span></div>
+        <div class="zone-legend"><span class="legend-label">YOUR TRAIL</span><span class="legend-item active" id="legend-solid"><i></i> Solid</span><span class="legend-item" id="legend-liquid"><i></i> Liquid</span><span class="legend-item" id="legend-gas"><i></i> Gas</span></div>
+      </div>
+    </section>
+
+    <section class="bottom-row"><div class="tip-card"><span class="tip-icon">💡</span><div><strong>Explorer tip</strong><span>Not sure? Take a guess — every buddy has a helpful hint!</span></div></div><div class="keyboard-help"><span>Move</span><kbd>←</kbd><kbd>→</kbd><span class="or">or</span><kbd>A</kbd><kbd>D</kbd><span class="help-gap">Jump</span><kbd class="wide-key">SPACE</kbd></div></section>
+    <footer>MADE FOR CURIOUS MINDS <span>✦</span> SCIENCE IS AN ADVENTURE</footer>
+  </main>
+  <div class="mobile-controls" aria-label="Touch controls"><button id="left-control" aria-label="Move left">←</button><button id="jump-control" aria-label="Jump">↑</button><button id="right-control" aria-label="Move right">→</button></div>
+  <script src="game.js"></script>
+</body>
+</html>
